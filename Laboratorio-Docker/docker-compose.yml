@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  servidor-web:
+    image: nginx:latest
+    container_name: web
+    ports:
+      - "8080:80"
+    networks:
+      rede-interna:
+        ipv4_address: 192.168.10.10
+
+  cliente:
+    image: ubuntu:22.04
+    container_name: cliente
+    command: sleep infinity
+    networks:
+      rede-interna:
+        ipv4_address: 192.168.10.20
+
+networks:
+  rede-interna:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.10.0/24

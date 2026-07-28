@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  dns-server:
+    image: ubuntu/bind9:latest
+    container_name: dns-server
+    restart: unless-stopped
+    ports:
+      - "5353:53/udp"
+      - "5353:53/tcp"
+    volumes:
+      - ./bind/config:/etc/bind
+      - ./bind/cache:/var/cache/bind
+    networks:
+      rede-dns:
+        ipv4_address: 192.168.10.10
+
+  cliente:
+    image: ubuntu:22.04
+    container_name: cliente
+    command: sleep infinity
+    dns:
+      - 192.168.10.10
+    networks:
+      rede-dns:
+        ipv4_address: 192.168.10.20
+
+networks:
+  rede-dns:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.10.0/24

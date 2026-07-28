@@ -1,0 +1,20 @@
+; Arquivo de zona: empresa.lab
+$TTL 86400
+
+@ IN SOA ns1.empresa.lab. admin.empresa.lab. (
+ 2024061801 ; Serial
+ 3600 ; Refresh
+ 900 ; Retry
+ 604800 ; Expire
+ 86400 ) ; Negative TTL
+
+@ IN NS ns1.empresa.lab.
+
+ns1 IN A 192.168.20.10
+www IN A 192.168.20.20
+mail IN A 192.168.20.30
+files IN A 192.168.20.40
+
+portal IN CNAME www.empresa.lab.
+
+@ IN MX 10 mail.empresa.lab.

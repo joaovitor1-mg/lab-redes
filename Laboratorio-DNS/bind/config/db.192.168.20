@@ -1,0 +1,16 @@
+; Arquivo de zona reversa: 20.168.192.in-addr.arpa
+$TTL 86400
+
+@ IN SOA ns1.empresa.lab. admin.empresa.lab. (
+ 2024061801 ; Serial
+ 3600 ; Refresh
+ 900 ; Retry
+ 604800 ; Expire
+ 86400 ) ; Negative TTL
+
+@ IN NS ns1.empresa.lab.
+
+10 IN PTR ns1.empresa.lab.
+20 IN PTR www.empresa.lab.
+30 IN PTR mail.empresa.lab.
+40 IN PTR files.empresa.lab.

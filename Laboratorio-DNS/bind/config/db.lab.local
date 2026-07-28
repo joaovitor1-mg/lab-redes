@@ -1,0 +1,34 @@
+; Arquivo de zona: lab.local
+; Zona direta — mapeia nomes para endereços IP
+
+$TTL 86400 ; TTL padrão: 24 horas
+
+; === Registro SOA (Start of Authority) — obrigatório ===
+@ IN SOA ns1.lab.local. admin.lab.local. (
+ 2024061802 ; Serial (formato: ANOMMDDnn)
+ 3600 ; Refresh (1 hora)
+ 900 ; Retry (15 minutos)
+ 604800 ; Expire (7 dias)
+ 86400 ) ; Negative TTL (1 dia)
+
+; === Registros NS — servidores autoritativos ===
+@ IN NS ns1.lab.local.
+
+; === Registros A — nome → IPv4 ===
+ns1 IN A 192.168.10.10 ; Servidor DNS
+www IN A 192.168.10.20 ; Servidor Web
+mail IN A 192.168.10.30 ; Servidor de E-mail
+ftp IN A 192.168.10.40 ; Servidor FTP
+db IN A 192.168.10.50 ; Banco de Dados
+
+; === Registro CNAME — alias (apelido) ===
+servidor IN CNAME www.lab.local.
+web IN CNAME www.lab.local.
+
+; === Registro MX — servidor de e-mail ===
+@ IN MX 10 mail.lab.local.
+
+; Novos registros adicionados
+git IN A 192.168.10.60 ; Servidor Git
+vpn IN A 192.168.10.70 ; Servidor VPN
+monitor IN CNAME db.lab.local. ; Alias para o banco

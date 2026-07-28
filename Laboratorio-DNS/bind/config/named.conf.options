@@ -1,0 +1,20 @@
+options {
+ directory "/var/cache/bind";
+
+ // Forwarder: repassa para o Google quando este servidor
+ // não conhece a resposta
+ forwarders {
+ 8.8.8.8;
+ 8.8.4.4;
+ };
+ forward only;
+
+ // Aceitar consultas de qualquer origem
+ allow-query { any; };
+
+ // Habilitar recursão (para nomes externos)
+ recursion yes;
+
+ dnssec-validation auto;
+ listen-on-v6 { any; };
+};

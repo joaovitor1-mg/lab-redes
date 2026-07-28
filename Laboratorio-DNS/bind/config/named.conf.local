@@ -1,0 +1,23 @@
+// Zona direta — resolve nome → IP
+zone "lab.local" {
+ type master;
+ file "/etc/bind/db.lab.local";
+};
+
+// Zona reversa — resolve IP → nome (para rede 192.168.10.0/24)
+zone "10.168.192.in-addr.arpa" {
+ type master;
+ file "/etc/bind/db.192.168.10";
+};
+
+// Zona direta - empresa.lab
+zone "empresa.lab" {
+ type master;
+ file "/etc/bind/db.empresa.lab";
+};
+
+// Zona reversa - empresa.lab
+zone "20.168.192.in-addr.arpa" {
+ type master;
+ file "/etc/bind/db.192.168.20";
+};
