@@ -1,52 +1,19 @@
-# Laboratório de Redes de Computadores - Docker
+# Relatório: Laboratório de Docker
 
-## Arquitetura Docker
-- **Docker Engine**: Motor principal que executa os containers
-- **Docker Hub**: Repositório público com milhares de imagens prontas
-- **Docker Daemon**: Serviço em background (dockerd) que gerencia tudo
-- **Dockerfile**: Receita de texto para construir sua própria imagem
-- **Docker CLI**: Interface de linha de comando — você digita aqui!
-- **Container**: Instância em execução de uma imagem Docker
+## Objetivo
+Este laboratório teve como finalidade principal o estudo e a aplicação prática da conteinerização utilizando o ecossistema Docker, abrangendo desde a criação de imagens customizadas através de Dockerfiles até a orquestração de múltiplos serviços utilizando o Docker Compose.
 
-## Comandos Úteis
-### Gerenciando Imagens
-```bash
-docker pull ubuntu:22.04
-docker images
-docker rmi ubuntu:22.04
-docker build -t meu-nginx .
-```
+## Exploração de Imagens e Containers
+Iniciei as atividades manipulando diretamente a Docker CLI. Fiz o pull de imagens base do repositório remoto (ex: `ubuntu:22.04`) e interagi com elas. Na sequência, construí minha própria imagem gerando um `Dockerfile` exato para provisionar um servidor web baseado em NGINX. 
 
-### Gerenciando Containers
-```bash
-docker run -d -p 8080:80 nginx
-docker ps
-docker ps -a
-docker stop meu-servidor
-docker rm meu-servidor
-docker exec -it meu-servidor bash
-```
+Executei comandos cruciais de gerenciamento como `docker run`, `docker stop`, `docker rm` e `docker exec` para explorar o interior dos containers em execução.
 
-### Redes no Docker
-```bash
-docker network create --driver bridge --subnet=192.168.10.0/24 --gateway=192.168.10.1 rede-lab
-docker network ls
-docker network inspect bridge
-```
+## Orquestração com Docker Compose
+Para simular um ambiente mais realista, configurei uma rede interna segregada chamada `rede-lab` (sub-rede `192.168.10.0/24`). Elaborei um arquivo `docker-compose.yml` que sobe de uma vez só o servidor web (NGINX) e uma máquina cliente, fixando IPs estáticos que facilitem os testes de conectividade.
 
-## Docker Compose
-Topologia completa com rede, IPs estáticos e múltiplos containers configurados no `docker-compose.yml`.
+## Diagrama do Ambiente
+Abaixo, disponibilizo o modelo da estrutura dos containers provisionados neste laboratório:
 
-Comandos Docker Compose:
-```bash
-docker-compose up -d
-docker-compose down
-docker-compose ps
-docker-compose logs -f
-```
+![Topologia Docker](topologia.jpg)
 
-## Limpeza
-```bash
-# Limpar TUDO (containers parados, redes, imagens não usadas)
-docker system prune -a
-```
+Todo o ambiente de testes pode ser iniciado através do comando `docker-compose up -d`. Ao final das baterias, as ferramentas responderam como esperado e o servidor NGINX expôs as portas corretamente para o host.
