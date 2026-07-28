@@ -1,19 +1,76 @@
 # Relatório: Laboratório de Docker
 
 ## Objetivo
-Este laboratório teve como finalidade principal o estudo e a aplicação prática da conteinerização utilizando o ecossistema Docker, abrangendo desde a criação de imagens customizadas através de Dockerfiles até a orquestração de múltiplos serviços utilizando o Docker Compose.
+
+Este laboratório teve como finalidade principal o estudo e a aplicação prática da
+conteinerização utilizando o ecossistema Docker, abrangendo desde a criação de imagens
+customizadas através de Dockerfiles até a orquestração de múltiplos serviços com
+Docker Compose.
 
 ## Exploração de Imagens e Containers
-Iniciei as atividades manipulando diretamente a Docker CLI. Fiz o pull de imagens base do repositório remoto (ex: `ubuntu:22.04`) e interagi com elas. Na sequência, construí minha própria imagem gerando um `Dockerfile` exato para provisionar um servidor web baseado em NGINX. 
 
-Executei comandos cruciais de gerenciamento como `docker run`, `docker stop`, `docker rm` e `docker exec` para explorar o interior dos containers em execução.
+Iniciei as atividades manipulando diretamente a Docker CLI. Fiz o pull de imagens base
+do repositório remoto (`ubuntu:22.04`) e interagi com elas. Na sequência, construí
+minha própria imagem gerando um `Dockerfile` para provisionar um servidor web baseado
+em NGINX (ver `Dockerfile`, `nginx.conf`, `index.html`).
 
-## Orquestração com Docker Compose
-Para simular um ambiente mais realista, configurei uma rede interna segregada chamada `rede-lab` (sub-rede `192.168.10.0/24`). Elaborei um arquivo `docker-compose.yml` que sobe de uma vez só o servidor web (NGINX) e uma máquina cliente, fixando IPs estáticos que facilitem os testes de conectividade.
+## Orquestração com Docker Compose (Atividade 5.1)
 
-## Diagrama do Ambiente
-Abaixo, disponibilizo o modelo da estrutura dos containers provisionados neste laboratório:
+Configurei uma rede interna segregada chamada `rede-interna` (sub-rede
+`192.168.10.0/24`), definida em `docker-compose.yml`, subindo de uma vez só o servidor
+web (NGINX) e uma máquina cliente, com IPs estáticos.
 
-![Topologia Docker](topologia.jpg)
+Evidência de execução (`docker compose ps`):
 
-Todo o ambiente de testes pode ser iniciado através do comando `docker-compose up -d`. Ao final das baterias, as ferramentas responderam como esperado e o servidor NGINX expôs as portas corretamente para o host.
+```
+NAME      IMAGE          COMMAND                  SERVICE        STATUS         PORTS
+cliente   ubuntu:22.04   "sleep infinity"         cliente        Up 8 seconds
+web       nginx:latest   "/docker-entrypoint.…"   servidor-web   Up 8 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+```
+
+De dentro do container `cliente`:
+
+```
+$ ping -c 3 servidor-web
+PING servidor-web (192.168.10.10) 56(84) bytes of data.
+64 bytes from web.laboratorio-docker_rede-interna (192.168.10.10): icmp_seq=1 ttl=64 time=0.335 ms
+3 packets transmitted, 3 received, 0% packet loss
+
+$ curl -s -I http://servidor-web
+HTTP/1.1 200 OK
+Server: nginx/1.31.3
+```
+
+Do host, confirmando o mapeamento de porta `8080:80`:
+
+```
+$ curl -s -I http://localhost:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.3
+```
+
+## Desafio Final (Seção 6 do roteiro)
+
+O desafio pede uma topologia com **3 hosts** (`servidor-web`, `servidor-arquivos` e
+`cliente`) na rede `192.168.20.0/24`, com a porta do servidor web mapeada em `9090`.
+Está em `Desafio-Final/`, com evidência de execução própria — ver
+`Desafio-Final/README.md`.
+
+## Topologia do Ambiente
+
+```
+Rede Bridge: "rede-interna" (192.168.10.0/24)
+
+   [web]  192.168.10.10  (nginx, porta 8080:80 no host)
+     |
+   [cliente]  192.168.10.20
+```
+
+## Comandos usados
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose exec cliente bash
+docker compose down
+```
