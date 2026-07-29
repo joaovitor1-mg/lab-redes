@@ -19,13 +19,11 @@ Executei o comando `docker exec dns-server rndc reload` para recarregar as zonas
 
 ## Diagrama da Rede
 
-```
-Rede Bridge: "rede-dns" (192.168.10.0/24)
+Desenho feito no Excalidraw durante a atividade, mostrando o container cliente
+consultando o container DNS (zona `lab.local`) na porta 53, e a resolução para os
+dois hosts da zona:
 
-   [dns-server]  192.168.10.10  (BIND9, zona lab.local)
-     |
-   [cliente]  192.168.10.20
-```
+![Topologia BIND9](topologia.jpg)
 
 ## Desafio Final
 Para finalizar, criei uma nova zona chamada `empresa.lab` e sua respectiva zona reversa na faixa `192.168.20.0`. Executei todas as checagens de sintaxe usando `named-checkzone` e `named-checkconf` e todos os arquivos passaram nas validações sem erros.
