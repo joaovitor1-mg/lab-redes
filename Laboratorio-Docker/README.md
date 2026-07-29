@@ -58,13 +58,11 @@ Está em `Desafio-Final/`, com evidência de execução própria — ver
 
 ## Topologia do Ambiente
 
-```
-Rede Bridge: "rede-interna" (192.168.10.0/24)
+Desenho feito no Excalidraw durante a Atividade 4.3 (criação manual da rede via
+`docker network create`), com a mesma topologia reaproveitada no `docker-compose.yml`
+da Atividade 5.1 — só o nome do container do servidor mudou (`Servidor` → `web`):
 
-   [web]  192.168.10.10  (nginx, porta 8080:80 no host)
-     |
-   [cliente]  192.168.10.20
-```
+![Topologia Docker](topologia.png)
 
 ## Comandos usados
 
