@@ -18,9 +18,14 @@ Em seguida, configurei a resolução reversa criando o arquivo `db.192.168.10`.
 Executei o comando `docker exec dns-server rndc reload` para recarregar as zonas sem derrubar o serviço. Ao testar com `dig @192.168.10.10 -x 192.168.10.20`, a resposta correta foi entregue apontando para `www.lab.local`.
 
 ## Diagrama da Rede
-Abaixo está a topologia que montei para este laboratório contendo a relação entre os containers e o roteamento interno.
 
-![Topologia BIND9](topologia.jpg)
+```
+Rede Bridge: "rede-dns" (192.168.10.0/24)
+
+   [dns-server]  192.168.10.10  (BIND9, zona lab.local)
+     |
+   [cliente]  192.168.10.20
+```
 
 ## Desafio Final
 Para finalizar, criei uma nova zona chamada `empresa.lab` e sua respectiva zona reversa na faixa `192.168.20.0`. Executei todas as checagens de sintaxe usando `named-checkzone` e `named-checkconf` e todos os arquivos passaram nas validações sem erros.
